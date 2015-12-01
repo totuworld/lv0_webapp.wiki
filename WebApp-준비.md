@@ -143,3 +143,7 @@ models.sequelize.sync().then(function () {
 - 가입 이력 확인
     없을 때 /users/add로 가입 시도
     있을 때 /user/info로 정보 로딩
+
+---
+
+[완료된 소스코드](https://github.com/totuworld/lv0_webapp/archive/0.0.1.zip)

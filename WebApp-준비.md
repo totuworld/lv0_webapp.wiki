@@ -12,7 +12,7 @@
 ## WebApp 준비
 ### Azure WebApp 생성 및 배포
 
-Azure에서 WebApp을 준비한다.
+Azure에서 WebApp을 생성한다.
 
 ---
 
@@ -35,14 +35,20 @@ $ npm install
 
 - *server.js* 작성
 
-bin/www 파일을 복사 한후 이름 변경
+* bin/www 파일을 복사 한후 이름 변경
 
-`var app = require('./app');`로 수정
+* 7번째 줄을 아래와 같이 수정
+
+```javascript
+var app = require('./app');
+```
 
 - package.json 수정
+* `scripts`의 `start`를 `node server.js`로 변경
+* `engines`를 추가하고 `"node":"4.x.x"`로 설정
 
 ```json
-"scripts": {
+  "scripts": {
     "start": "node server.js"
   },
   "engines":{"node":"4.x.x"},

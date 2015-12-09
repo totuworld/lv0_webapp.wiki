@@ -72,7 +72,9 @@ Azure 포털에서 SQL Database 생성한다.
 $ npm install sequelize tedious --save
 ```
 
-- config/config.json 생성 [^1]
+- config/config.json 생성
+
+* `{host}`, `{your_username}`, `{your_password}`, `{database}`부분은 Azure SQL Database를 설정할 때 사용한 값으로 대체한다.
 
 ```json
 {
@@ -86,11 +88,20 @@ $ npm install sequelize tedious --save
             "encrypt": true,
             "database":"{database}"
         }
+    },
+    "production": {
+        "dialect": "mssql",
+        "host":"{host}.database.windows.net",
+        "port":1433,
+        "username": "{your_username}",
+        "password": "{your_password}",
+        "dialectOptions":{
+            "encrypt": true,
+            "database":"{database}"
+        }
     }
 }
 ```
-
-[^1]: {} 부분은 설정한 내용을 참고하여 변경한다.
 
 ---
 

@@ -50,7 +50,7 @@
    웹 어플리케이션의 기본적인 구조가 생성되었습니다.
 
 
-3. * *server.js* 작성
+3. *server.js* 작성
 
    * bin/www 파일을 복사 한후 root 폴더에 *server.js* 파일을 생성하고 내용을 붙여 넣는다.
 
@@ -59,7 +59,7 @@
       var app = require('./app');
       ```
 
-4. * package.json 수정
+4. package.json 수정
 
    `scripts`의 `start`를 `node server.js`로 변경한다.
    `engines`를 추가하고 `"node":"4.x.x"`로 설정한다.

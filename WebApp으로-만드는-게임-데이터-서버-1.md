@@ -224,7 +224,7 @@ routes폴더에 users.js 파일을 모두 삭제하고 [소스 코드](https://g
    $ git commit -m "여러분이 입력하고 싶은 내용"
    ```
 
-4. [[### Azure WebApp 생성]] 부분에서 git 배포 설정을 안했다면 아래 내용 실행, 했다면 5번 명령 진행
+4. [[WebApp으로-만드는-게임-데이터-서버-1]] 부분에서 git 배포 설정을 안했다면 아래 내용 실행, 했다면 5번 명령 진행
    ```bash
    $ git remote add azure {Azure WebApp git 배포 주소}
    ```

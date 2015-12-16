@@ -1,18 +1,23 @@
 ## WebApp 준비
 ### 프로그램 설치
 
+필수 설치 프로그램은 사용하는 OS 환경에 맞게 선택하여 설치한다.
+
 - 필수 설치
-	- Node.js
-	- Git
+	- [Node.js 4.x](https://nodejs.org/en/)
+	- [Git](http://git-scm.com/)
 - 선택 설치
-	- Visual Studio Code
+	- [Visual Studio Code](https://code.visualstudio.com/)
+	- 기타 Text 에디터
 
 ---
 
 ## WebApp 준비
-### Azure WebApp 생성 및 배포
+### Azure WebApp 생성
 
-Azure에서 WebApp을 생성한다.
+[Azure 포털](https://portal.azure.com/)에서 WebApp을 생성한다.
+
+
 
 ---
 

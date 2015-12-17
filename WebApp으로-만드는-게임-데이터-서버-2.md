@@ -203,6 +203,7 @@ Redis Cache에 점수를 기록하게 되었으니 실시간 랭크를 확인해
    `ViewRankAndRestartButton();` 부분을 주석처리하고 `GetTopRanker(ViewRankAndRestartButton);`부분의 주석을 해제한 것이다.
 
 게임을 실행하여 점수가 기록되는 것과 상위 랭커의 점수를 보는 것을 확인할 수 있다.
+
 ---
 
 [완료된 웹 어플리케이션 소스코드](https://github.com/totuworld/lv0_webapp/archive/0.0.2.zip)

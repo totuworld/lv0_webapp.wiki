@@ -1,13 +1,27 @@
 ## 알아두기
 
-내용상 `$`문자로 시작하는 내용은 $문자를 제외하고 터미널에 입력하면 됩니다.
+내용상 `$`문자로 시작하는 내용은 $문자를 제외하고 터미널에 입력한다.
+
+---
+
+## 살펴보기
+
+인디 게임을 만들다보면 다음과 같은 요구 사항이 발생된다.
+
+> 게임을 개발하고 출시하고 보니, 해외에서 크랙 유저들이 너무 많아서, 데이터의 값을 보호하는 방법을 구상하다가 서버로 데이터 처리를 하고 싶습니다.
+
+이때 웹 상에 저장소를 만들고 저장한다면 편리하다.
+
+Azure WebApp과 관계형 데이터베이스(RDB)를 활용하여 어떻게 데이터를 저장하는지 알아보도록 하겠다.
 
 ---
 
 ## WebApp 준비
 ### 프로그램 설치
 
-필수 설치 프로그램은 사용하는 OS 환경에 맞게 선택하여 설치한다.
+여기서는 Node.js를 활용하여 웹 어플리케이션을 생성할 것이다. 그리고 Git을 통해서 Azure WebApp에 배포를 할 것이다.
+
+그러므로 OS 환경에 맞게 선택하여 필수 설치 프로그램을 설치한다.
 
 - 필수 설치
 	- [Node.js 4.x](https://nodejs.org/en/)
@@ -31,7 +45,9 @@
 ## WebApp 준비
 ### 웹 어플리케이션 생성하기
 
-`express.js` 프레임워크를 사용해서 웹 어플리케이션을 생성한다.
+Node.js에서 활용할 수 있는 웹 프레임워크는 다양하지만 예제가 많은 `express.js`를 활용하도록 하겠다.
+
+`express.js` 프레임워크를 사용해서 웹 어플리케이션을 생성해보자.
 
 1. 제네레이터(generator) 설치
 
@@ -47,19 +63,21 @@
    $ npm install
    ```
 
-   웹 어플리케이션의 기본적인 구조가 생성되었습니다.
+   웹 어플리케이션의 기본적인 구조가 생성되었다.
 
 
 3. *server.js* 작성
 
    * bin/www 파일을 복사 한후 root 폴더에 *server.js* 파일을 생성하고 내용을 붙여 넣는다.
 
-   * 7번째 줄을 아래와 같이 수정한다. 
+   * server.js 파일의 7번째 줄을 아래와 같이 수정한다. 
       ```javascript
       var app = require('./app');
       ```
 
 4. package.json 수정
+
+   package.json은 웹 어플리케이션에 필요한 정보를 담는다. 몇가지 부분을 수정해보자.
 
    `scripts`의 `start`를 `node server.js`로 변경한다.
    `engines`를 추가하고 `"node":"4.x.x"`로 설정한다.
@@ -72,13 +90,28 @@
   },
   "engines":{"node":"4.x.x"},
    ```
+   
+   engines를 설정한 이유는 Azure WebApp이 Node.js를 작동시킬 때 사용하는 버전이 달라서 생기는 오류를 막고자 버전명을 명시한 것이다.
 
 ---
 
 ## 데이터 모델
+
+### 관계형 모델
+
+관계형 모델이란
+> 테이블 , 컬럼 들과 같은 DB객체에 관계를 정의해 DB의 무결성과 성능을 높이자
+
+엑셀의 시트처럼 데이터를 기록한다고 생각하면 된다.
+
+![관계형 모델](https://github.com/totuworld/lv0_webapp/blob/master/doc/imeges/wepapp_e_03.png)
+
+
 ### SQL Database 준비
 
-[Azure 포털](https://portal.azure.com/)에서 SQL Database 생성한다.
+이제 사용할 관계형데이터베이스를 준비해야한다.
+
+여기서는 [Azure 포털](https://portal.azure.com/)에서 SQL Database 생성한다.
 
 [SQL 데이터베이스 자습서: 샘플 데이터 및 Azure 포털을 사용하여 빠르게 SQL 데이터베이스 만들기](https://azure.microsoft.com/ko-kr/documentation/articles/sql-database-get-started/)내용을 참고
 
@@ -90,13 +123,15 @@
 > [Object-Relational Mapping이란?](http://wiki.javajigi.net/pages/viewpage.action?pageId=3081#Object-RelationalMappingStrategies-ObjectRelationalMapping%EC%9D%B4%EB%9E%80%3F) 중 일부 발췌
 >> 객체와 테이블, 시스템(RDBMSs)을 변형 및 연결해주는 작업
 
-ORM을 사용하면 손쉽게 관계형 데이터베이스를 조작할 수 있어서 사용합니다.
+ORM을 사용하면 SQL문법을 몰라도 손쉽게 관계형 데이터베이스를 조작할 수 있어서 사용한다.
 
 1. ORM 설치
 
    ```
    $ npm install sequelize tedious --save
    ```
+   
+   sequelize는 ORM이고 tedious는 SQL Database를 조작할 때 sequelize에서 필요하여 설치한 것이다.
 
 2. config/config.json 생성
 
@@ -133,6 +168,8 @@ ORM을 사용하면 손쉽게 관계형 데이터베이스를 조작할 수 있�
 
 ## 데이터 모델
 ### 모델 준비 2
+
+모델을 모아두는 폴더를 생성하고 이를 등록하는 작업을 진행할 index.js를 생성해보자.
 
 1. **index.js** 작성
    root 경로에 `models`폴더를 생성하고 `index.js`파일을 만든다.
@@ -177,6 +214,9 @@ sequelize를 사용하여 모델을 정의할 때는 아래와 같은 구조로 
 sequelize.define('name', {attributes}, {options})
 ```
 
+User 테이블을 직접 정의해보자.
+
+
 1. **models/User.js** 파일 작성
 
    models 폴더에 User.js 파일을 생성한다.
@@ -196,19 +236,27 @@ sequelize.define('name', {attributes}, {options})
 ## 데이터 모델
 ### 사용자 기능 추가
 
-아래와 같은 2가지 기능을 제작해보자.
+User 테이블을 조작할 수 있게 되었으니 아래와 같은 2가지 기능을 제작해보자.
 
-1. 사용자 정보 얻기
-> GET /users/info/:id
+* 사용자 정보 얻기
+   GET /users/info/:id
 
-2. 사용자 추가
-> POST /users/add/:username
+* 사용자 추가
+   POST /users/add/:username
+
+둘 중 사용자를 추가하는 동작은 다음 순서도에 따라서 동작한다.
+
+![user add 순서도](https://github.com/totuworld/lv0_webapp/blob/master/doc/imeges/webapp_e_04.png)
 
 
+routes폴더의 users.js 파일에 해당 기능을 추가해보자.
 
-* **routes/users.js** 파일 작성
+* **routes/users.js** 파일 편집
 
 routes폴더에 users.js 파일을 모두 삭제하고 [소스 코드](https://gist.githubusercontent.com/totuworld/3e8aefcf6e0becc39f3a/raw/19510896ca2d174e510468aa6566f6583d615323/users.js)를 내용에 반영한다.
+
+
+
 
 ---
 

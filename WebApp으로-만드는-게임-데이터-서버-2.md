@@ -174,7 +174,23 @@ Redis Cache에 점수를 기록하게 되었으니 실시간 랭크를 확인해
 ![상위랭커 순서도](https://github.com/totuworld/lv0_webapp/blob/master/doc/imeges/webapp_e_07.png)
 
 
-## Unity에서 사용하기
+## Unity 연결
+
+### Azure WebApp 배포
+
+1. 터미널에서 웹 어플리케이션 폴더로 이동
+2. Azure WebApp에 반영할 내용 작성
+   ```bash
+   $ git add *
+   $ git commit -m "여러분이 입력하고 싶은 내용"
+   ```
+
+3. master 브랜치에 배포진행
+   ```bash
+   $ git push azure master
+   ```
+
+### Unity에서 사용하기
 
 1. [사용한 Unity 소스코드](https://github.com/totuworld/lv0_webapp_unity_client/archive/0.0.1.zip)를 다운받아서 실행한다.
 > Unity 5.x 버전 사용

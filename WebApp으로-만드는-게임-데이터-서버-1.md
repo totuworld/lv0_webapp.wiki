@@ -32,7 +32,6 @@ Azure WebApp과 관계형 데이터베이스(RDB)를 활용하여 어떻게 데�
 
 ---
 
-## WebApp 준비
 ### Azure WebApp 생성
 
 [Azure 포털](https://portal.azure.com/)에서 WebApp을 생성한다.
@@ -42,7 +41,6 @@ Azure WebApp과 관계형 데이터베이스(RDB)를 활용하여 어떻게 데�
 
 ---
 
-## WebApp 준비
 ### 웹 어플리케이션 생성하기
 
 Node.js에서 활용할 수 있는 웹 프레임워크는 다양하지만 예제가 많은 `express.js`를 활용하도록 하겠다.
@@ -117,7 +115,6 @@ Node.js에서 활용할 수 있는 웹 프레임워크는 다양하지만 예제
 
 ---
 
-## 데이터 모델
 ### 모델 준비 1
 
 > [Object-Relational Mapping이란?](http://wiki.javajigi.net/pages/viewpage.action?pageId=3081#Object-RelationalMappingStrategies-ObjectRelationalMapping%EC%9D%B4%EB%9E%80%3F) 중 일부 발췌
@@ -166,7 +163,6 @@ ORM을 사용하면 SQL문법을 몰라도 손쉽게 관계형 데이터베이�
 
 ---
 
-## 데이터 모델
 ### 모델 준비 2
 
 모델을 모아두는 폴더를 생성하고 이를 등록하는 작업을 진행할 index.js를 생성해보자.
@@ -203,7 +199,6 @@ ORM을 사용하면 SQL문법을 몰라도 손쉽게 관계형 데이터베이�
 
 ---
 
-## 데이터 모델
 ### 모델 정의
 
 SQL 데이터베이스에 사용할 모델을 정의하도록 한다.
@@ -233,7 +228,6 @@ User 테이블을 직접 정의해보자.
 
 ---
 
-## 데이터 모델
 ### 사용자 기능 추가
 
 User 테이블을 조작할 수 있게 되었으니 아래와 같은 2가지 기능을 제작해보자.

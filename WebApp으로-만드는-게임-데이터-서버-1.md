@@ -12,7 +12,13 @@
 
 이때 웹 상에 저장소를 만들고 저장한다면 편리하다.
 
-Azure WebApp과 관계형 데이터베이스(RDB)를 활용하여 어떻게 데이터를 저장하는지 알아보도록 하겠다.
+이 튜토리얼에서는 Azure WebApp을 생성한 후 express 웹 프레임 워크를 통해서 웹 어플리케이션을 제작한다.
+
+그리고 Azure SQL Database를 생성하고 웹 어플리케이션에 sequelize란 ORM을 통해서 연결한다.
+
+ORM을 활용하여 테이블을 정의하는 것과 해당 테이블에 새로운 데이터를 입력(INSERT)하거나 조회(SELECT)하는 방법도 알아볼 것이다.
+
+![lv0_webpp 구조](https://github.com/totuworld/lv0_webapp/blob/master/doc/imeges/webapp_e_00.png)
 
 ---
 

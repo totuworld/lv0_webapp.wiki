@@ -18,6 +18,8 @@
 
 ORM을 활용하여 테이블을 정의하는 것과 해당 테이블에 새로운 데이터를 입력(INSERT)하거나 조회(SELECT)하는 방법도 알아볼 것이다.
 
+전체 구조는 아래와 같다.
+
 ![lv0_webpp 구조](https://github.com/totuworld/lv0_webapp/blob/master/doc/imeges/webapp_e_00.png)
 
 ---

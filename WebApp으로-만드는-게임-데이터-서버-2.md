@@ -21,7 +21,7 @@
 
 지난 튜토리얼에서 Redis Cache가 새로 추가된 구조라고 생각하면 된다.
 
-![웹 어플리케이션 구조]()
+![lv0_webpp 구조 업데이트 ](https://github.com/totuworld/lv0_webapp/blob/master/doc/imeges/webapp_e_08.png)
 
 ---
 
